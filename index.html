@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I am a Poem</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure custom font (Inter) -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Soft, light background */
+            background-color: #fef0f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .acrostic-letter {
+            font-size: 1.5rem; /* text-2xl */
+            line-height: 1.75rem;
+            font-weight: 800; /* font-extrabold */
+            /* Deep pink color */
+            color: #db2777;
+            min-width: 2rem;
+            text-align: right; /* Align letter to the right of its container */
+        }
+        /* New style for the colon separator */
+        .acrostic-separator {
+            margin: 0 0.75rem; /* mx-3 */
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #f472b6; /* Lighter pink */
+        }
+        .poem-line {
+            display: flex;
+            align-items: center;
+            line-height: 1.8;
+            padding-left: 0.5rem; /* Added padding for visual space */
+        }
+        .title-gradient {
+            /* Pink gradient for the title */
+            background-image: linear-gradient(to right, #f472b6, #db2777);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Custom CSS for the Pink Flower/Leaf Decorative Border Effect */
+        .pink-leafy-border {
+            position: relative;
+            /* Thick, rounded pink border */
+            border: 12px solid #fbcfe8; /* pink-200 */
+            border-radius: 20px;
+            padding: 10px;
+            /* Layered box shadow for a soft, decorative feel */
+            box-shadow: 0 0 0 8px #f472b6, 0 8px 15px rgba(0, 0, 0, 0.1);
+            background-color: white;
+            transition: transform 0.3s ease;
+        }
+       
+        /* Decorative corner elements: Flowers with Leaves */
+        .pink-leafy-border::before,
+        .pink-leafy-border::after {
+            content: '';
+            position: absolute;
+            width: 15px; /* Size of the flower center */
+            height: 15px;
+            background-color: #fca5a5; /* Pink center */
+            border-radius: 50%;
+            z-index: 10;
+            /* Creating the 'petals' using box-shadow (main flower color: #db2777) */
+            box-shadow:
+                0px 0px 0 5px #db2777,   /* Center glow/first layer */
+                -10px 0 0 5px #db2777,   /* Left petal */
+                10px 0 0 5px #db2777,    /* Right petal */
+                0 -10px 0 5px #db2777,   /* Top petal */
+                0 10px 0 5px #db2777,    /* Bottom petal */
+                /* Adding a small green 'leaf' shadow (emerald-500) */
+                -15px 15px 0 3px #10b981;
+        }
+       
+        /* Top-Left Flower position */
+        .pink-leafy-border::before {
+            top: -10px;
+            left: -10px;
+        }
+        /* Bottom-Right Flower position */
+        .pink-leafy-border::after {
+            bottom: -10px;
+            right: -10px;
+        }
+       
+        /* Two-column layout for Poem and Image */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* Default mobile view: stack poem then image */
+            gap: 1rem;
+            align-items: center;
+        }
+        @media (min-width: 768px) {
+            .content-grid {
+                /* Poem on left (3 parts) | Image on right (2 parts) */
+                grid-template-columns: 3fr 2fr;
+                gap: 0; /* Removing gap for a cleaner separation */
+            }
+        }
+
+        /* Styling for the uploaded image assets to fit the container without distortion */
+        .uploaded-image {
+            width: 100%;
+            height: auto;
+            max-height: 500px; /* Constrain height */
+            object-fit: contain; /* Ensure the whole image is visible without cropping */
+            padding: 1rem;
+        }
+       
+        /* Style for the poem container wrapper to manage centering */
+        .poem-wrapper {
+            max-width: 100%;
+            padding: 2rem;
+        }
+
+    </style>
+</head>
+<body class="p-4">
+
+    <!-- Poem Container with Custom Pink Border -->
+    <div class="max-w-4xl w-full pink-leafy-border">
+       
+        <div class="content-grid bg-white rounded-lg overflow-hidden">
+           
+            <!-- Poem Content Section (Left/Main Area) -->
+            <div class="poem-wrapper md:border-r border-pink-100">
+                <h1 class="text-3xl md:text-4xl font-extrabold mb-8 title-gradient text-left">
+                    I am a Poem
+                </h1>
+
+                <!-- Poem lines, left-aligned, matching the structure of the sample -->
+                <div class="space-y-3 text-gray-800 text-base">
+                    <!-- Acrostic - Stanza 1 (A-N-T-O) -->
+                    <div class="poem-line">
+                        <span class="acrostic-letter">A</span><span class="acrostic-separator">:</span><span>Against the odds, she rose from silent pain,</span>
+                    </div>
+                    <div class="poem-line">
+                        <span class="acrostic-letter">N</span><span class="acrostic-separator">:</span><span>Never letting shadows keep her chained.</span>
+                    </div>
+                    <div class="poem-line">
+                        <span class="acrostic-letter">T</span><span class="acrostic-separator">:</span><span>Through hunger, loss, and nights of endless rain,</span>
+                    </div>
+                    <div class="poem-line">
+                        <span class="acrostic-letter">O</span><span class="acrostic-separator">:</span><span>On broken roads, her courage still remained.</span>
+                    </div>
+
+                    <!-- Acrostic - Stanza 2 (I-N-E-T) -->
+                    <div class="poem-line mt-6">
+                        <span class="acrostic-letter">I</span><span class="acrostic-separator">:</span><span>In every fall, she found a way to stand,</span>
+                    </div>
+                    <div class="poem-line">
+                        <span class="acrostic-letter">N</span><span class="acrostic-separator">:</span><span>Nurturing dreams with weary, calloused hands.</span>
+                    </div>
+                    <div class="poem-line">
+                        <span class="acrostic-letter">E</span><span class="acrostic-separator">:</span><span>Even when life whispered, "You are not enough,"</span>
+                    </div>
+                    <div class="poem-line">
+                        <span class="acrostic-letter">T</span><span class="acrostic-separator">:</span><span>The fire within her spirit proved too tough.</span>
+                    </div>
+
+                    <!-- Acrostic - Stanza 3 (T-E) -->
+                    <div class="poem-line mt-6">
+                        <span class="acrostic-letter">T</span><span class="acrostic-separator">:</span><span>Today she shines, a beacon strong and true,</span>
+                    </div>
+                    <div class="poem-line">
+                        <span class="acrostic-letter">E</span><span class="acrostic-separator">:</span><span>Earning her place beneath the skies of blue.</span>
+                    </div>
+                   
+                    <!-- Concluding Couplet -->
+                    <div class="mt-8 pt-4 border-t border-pink-200 text-base italic font-medium text-pink-600">
+                        <p>Her story sings: though struggles cut like knives,</p>
+                        <p>Strength and hope can build a brighter life.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Image Section (Lower Right Side) -->
+            <div class="flex justify-center items-center p-4">
+                <img src="img/book.png"
+                     alt="Illustration of a woman reading a book and drinking from a mug."
+                     class="uploaded-image rounded-lg shadow-xl"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x500/fda4af/831843?text=Image';"
+                >
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
